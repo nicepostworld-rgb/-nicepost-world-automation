@@ -1,26 +1,26 @@
 {
   "title": "The Octopus Has a Distributed Nervous System",
   "language": "English",
-  "target_seconds": 36,
-  "hook": "An octopus doesn't run its entire body from one central command center.",
-  "narration": "An octopus has a nervous system unlike ours. More than two-thirds of its neurons are spread through its arms and body, not packed into its central brain. That helps each flexible arm process sensory information and carry out complex movements. And in 2025, University of Chicago researchers described how the nerve networks inside those arms are arranged in repeating segments, helping control hundreds of suckers with remarkable precision. So no, an octopus doesn't have eight completely separate brains. It has something arguably stranger: a highly distributed nervous system.",
+  "target_seconds": 40,
+  "hook": "An octopus doesn't control every movement from one central command center.",
+  "narration": "An octopus has a nervous system unlike ours. It has more than 500 million neurons, and over two-thirds are found in its arms and body. That means its arms can handle a remarkable amount of sensory information locally, while still communicating with the central brain. In 2025, researchers studying the California two-spot octopus found that the nerve cord in each arm is organized into repeating segments. Those connections may help coordinate the arm's flexible movements and its hundreds of suckers. So the idea that an octopus has eight totally independent brains is misleading. It's one brain working with eight remarkably capable arms.",
   "claims": [
     {
-      "text": "More than two-thirds of an octopus's neurons are located in its arms and body.",
+      "text": "Octopuses have over 500 million neurons, with over two-thirds located in their arms and body.",
       "verified": true,
-      "verification_note": "OIST reports over two thirds of octopus neurons are located within the arms and body.",
+      "verification_note": "Directly stated by OIST research news, 29 October 2020.",
       "source_url": "https://www.oist.jp/news-center/news/2020/10/29/do-octopuses-arms-have-mind-their-own"
     },
     {
-      "text": "Octopus arm nerve circuitry is segmented and supports precise arm movement.",
+      "text": "Researchers found segmented nerve-cord organization in the arms of the California two-spot octopus, with connections to muscles and suckers.",
       "verified": true,
-      "verification_note": "University of Chicago research news dated January 23, 2025 describes segmented circuitry controlling arm movement and suckers.",
+      "verification_note": "UChicago research news describes the California two-spot octopus and segmented axial nerve cord; nerve pathways connect to muscles and sucker structures. Keep species scope explicit.",
       "source_url": "https://news.uchicago.edu/story/uchicago-scientists-reveal-nervous-system-secrets-give-octopus-arms-their-incredible"
     },
     {
-      "text": "Octopus arms are not eight completely separate brains.",
+      "text": "Octopus arms are not totally independent from the central brain.",
       "verified": true,
-      "verification_note": "Editorial nuance: OIST describes distributed processing while also reporting learning associations between arm and central brain; avoid the misleading eight-independent-brains shorthand.",
+      "verification_note": "OIST reports information flow between peripheral and central nervous systems and learning occurring in the central brain.",
       "source_url": "https://www.oist.jp/news-center/news/2020/10/29/do-octopuses-arms-have-mind-their-own"
     }
   ],
@@ -42,12 +42,13 @@
     }
   ],
   "visual_notes": [
-    "Opening: dramatic close-up of an octopus eye and arms.",
-    "Graphic: central brain contrasted with distributed arm nerve cords; label carefully, no eight-mini-brains claim.",
-    "Macro: suckers exploring a surface.",
-    "Closing: octopus moving across the seafloor; end card with NICEPOST WORLD branding once the standalone original logo is available."
+    "Use licensed or original octopus footage; do not imply generic footage depicts the California two-spot species unless confirmed.",
+    "Visualize neuron distribution with a clearly labeled explanatory graphic, not a literal anatomical count map.",
+    "Show segmented nerve-cord diagram only as a simplified interpretation of the 2025 California two-spot octopus study.",
+    "Use sucker macro footage and a final octopus movement shot.",
+    "Use the original NICEPOST WORLD logo unchanged on the end card once it is available as a standalone asset in the production environment."
   ],
-  "caption": "An octopus distributes much of its nervous system through its arms. New research helps explain how those remarkable limbs move with precision.",
+  "caption": "An octopus has over 500 million neurons, with most outside its central brain. A 2025 study helps explain how its arms coordinate astonishing movement.",
   "hashtags": [
     "#Octopus",
     "#Science",
@@ -55,5 +56,22 @@
     "#AnimalFacts",
     "#Shorts"
   ],
-  "approved_for_production": false
+  "approved_for_production": false,
+  "scenes": [
+    {
+      "text": "An octopus doesn't control every movement from one central command center."
+    },
+    {
+      "text": "More than two-thirds of its 500 million-plus neurons are in its arms and body."
+    },
+    {
+      "text": "Its arms process sensory information locally — and still communicate with the central brain."
+    },
+    {
+      "text": "In the California two-spot octopus, researchers found segmented nerve cords inside each arm."
+    },
+    {
+      "text": "One brain. Eight remarkably capable arms. A nervous system unlike ours."
+    }
+  ]
 }
