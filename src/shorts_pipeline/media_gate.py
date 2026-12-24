@@ -54,6 +54,8 @@ def validate_media(
         errors.append(f"Original logo asset is missing or empty: {logo}")
 
     metadata: dict[str, Any] = {}
+    video_duration = 0.0
+    source_audio_duration = 0.0
     if video.is_file() and video.stat().st_size:
         try:
             metadata = _probe(video)
@@ -67,6 +69,7 @@ def validate_media(
                 if stream.get("width") != 1080 or stream.get("height") != 1920:
                     errors.append("Video dimensions must be 1080x1920 (9:16).")
                 duration = float(metadata.get("format", {}).get("duration", stream.get("duration", 0)) or 0)
+                video_duration = duration
                 if not min_duration <= duration <= max_duration:
                     errors.append(f"Video duration must be between {min_duration} and {max_duration} seconds.")
             if not audio_streams:
@@ -82,8 +85,11 @@ def validate_media(
                 errors.append("Narration source file has no audio stream.")
             else:
                 audio_duration = float(audio_metadata.get("format", {}).get("duration", audio_streams[0].get("duration", 0)) or 0)
+                source_audio_duration = audio_duration
                 if audio_duration <= 0:
                     errors.append("Narration source file has no measurable duration.")
+                elif video_duration and abs(video_duration - audio_duration) > 1.5:
+                    errors.append("Narration audio and rendered video durations differ by more than 1.5 seconds.")
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError, RuntimeError) as exc:
             errors.append(f"Could not inspect narration source file: {exc}")
 
@@ -92,6 +98,16 @@ def validate_media(
             srt = subtitles.read_text(encoding="utf-8-sig")
             if "-->" not in srt or not any(line.strip().isdigit() for line in srt.splitlines()):
                 errors.append("Subtitle file does not look like a numbered SRT.")
+            else:
+                import re
+                times = re.findall(r"(\\d{2}):(\\d{2}):(\\d{2}),(\\d{3})\\s+-->\\s+(\\d{2}):(\\d{2}):(\\d{2}),(\\d{3})", srt)
+                if not times:
+                    errors.append("Subtitle file has no parseable SRT time ranges.")
+                elif video_duration:
+                    last = times[-1]
+                    end_seconds = int(last[4]) * 3600 + int(last[5]) * 60 + int(last[6]) + int(last[7]) / 1000
+                    if end_seconds > video_duration + 0.25:
+                        errors.append("Subtitle cues extend beyond the rendered video duration.")
         except UnicodeError:
             errors.append("Subtitle file must be UTF-8 encoded.")
 
@@ -105,5 +121,7 @@ def validate_media(
             "subtitles": str(subtitles),
             "logo": str(logo),
             "logo_required": require_logo,
+            "video_duration_seconds": video_duration,
+            "source_audio_duration_seconds": source_audio_duration,
         },
     }
