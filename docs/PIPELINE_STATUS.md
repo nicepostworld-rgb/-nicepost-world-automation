@@ -1,7 +1,9 @@
 # Pipeline readiness
 
 ## Implemented
-- NICEPOST WORLD project configuration and Shorts-only scope.
+- NICEPOST WORLD project configuration and Shorts-only scope across six channels.
+- Distribution routing: Metricool for YouTube Shorts, Instagram Reels, and TikTok; Buffer for Facebook Page, Threads, and X.
+- Live Buffer channel inspection confirms X, Threads, and Facebook Page are connected and not disconnected.
 - Deterministic script quality gate with URL and input validation.
 - Script JSON command-line validator.
 - SRT subtitle draft generator with estimated timing.
@@ -9,6 +11,7 @@
 - Technical media gate checking video dimensions, duration, embedded audio, SRT structure, and required logo-file presence.
 - Unified release gate combining script and media checks.
 - GitHub Actions workflow for unit tests and Python syntax checks.
+- Configuration tests covering the six-channel publishing map.
 
 ## Not completed
 - Automated live topic research and source verification.
@@ -18,7 +21,8 @@
 - Subtitle burn-in and synchronization against actual spoken audio.
 - Full visual storytelling, motion graphics, or licensed footage.
 - Reliable public media hosting or linked cloud storage.
-- Synchronized Metricool scheduling and confirmed publishing.
+- Working end-to-end media upload and publishing confirmation on all six channels.
+- Automated platform-specific post creation and synchronized scheduling.
 - Analytics ingestion, reporting, and optimization.
 - Always-on external runner.
 
@@ -37,7 +41,7 @@ confirmation.
 2. Establish a no-cost voice generation route that supports the approved voice direction, or request explicit approval before any paid service.
 3. Render and review one complete non-published sample, including voice, captions, and logo.
 4. Establish supported media hosting and verify the upload path.
-5. Verify each platform's publishing permissions and required metadata in Metricool.
+5. Verify video upload and post requirements for each of the six connected channels.
 6. Only then enable synchronized scheduling and analytics.
 
 See [RELEASE_GATE.md](RELEASE_GATE.md) for the command and detailed requirements.
