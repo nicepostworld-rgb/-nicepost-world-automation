@@ -74,6 +74,19 @@ def validate_media(
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError, RuntimeError) as exc:
             errors.append(f"Could not inspect rendered video: {exc}")
 
+    if audio.is_file() and audio.stat().st_size:
+        try:
+            audio_metadata = _probe(audio)
+            audio_streams = [s for s in audio_metadata.get("streams", []) if s.get("codec_type") == "audio"]
+            if not audio_streams:
+                errors.append("Narration source file has no audio stream.")
+            else:
+                audio_duration = float(audio_metadata.get("format", {}).get("duration", audio_streams[0].get("duration", 0)) or 0)
+                if audio_duration <= 0:
+                    errors.append("Narration source file has no measurable duration.")
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError, RuntimeError) as exc:
+            errors.append(f"Could not inspect narration source file: {exc}")
+
     if subtitles.is_file() and subtitles.stat().st_size:
         try:
             srt = subtitles.read_text(encoding="utf-8-sig")
