@@ -39,6 +39,26 @@ class MediaGateTests(unittest.TestCase):
             self.assertFalse(result["passed"])
             self.assertTrue(any("no embedded narration audio" in e for e in result["errors"]))
 
+    def test_narration_source_without_audio_stream_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video, audio, srt, logo = [root / name for name in ("v.mp4", "a.wav", "s.srt", "l.webp")]
+            for path in (video, audio, srt, logo):
+                path.write_bytes(b"asset")
+            srt.write_text("1\\n00:00:00,000 --> 00:00:30,000\\nHello\\n", encoding="utf-8")
+            video_metadata = {
+                "streams": [
+                    {"codec_type": "video", "width": 1080, "height": 1920, "duration": "30"},
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ],
+                "format": {"duration": "30"},
+            }
+            audio_metadata = {"streams": [], "format": {"duration": "0"}}
+            with patch("src.shorts_pipeline.media_gate._probe", side_effect=[video_metadata, audio_metadata]):
+                result = validate_media(video, audio, srt, logo)
+            self.assertFalse(result["passed"])
+            self.assertTrue(any("Narration source file has no audio stream" in e for e in result["errors"]))
+
     def test_valid_asset_metadata_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
