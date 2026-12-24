@@ -37,7 +37,7 @@ def validate_script(script: dict[str, Any]) -> CheckResult:
     if not isinstance(target_seconds, int) or not 15 <= target_seconds <= 60:
         errors.append("target_seconds must be an integer from 15 to 60.")
 
-    words = re.findall(r"\\b[\\w’'-]+\\b", narration)
+    words = re.findall(r"\b[\w’'-]+\b", narration)
     if len(words) < 25:
         warnings.append("Narration is very short; check whether it delivers enough value.")
     if len(words) > 170:
