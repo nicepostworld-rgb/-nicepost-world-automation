@@ -69,6 +69,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("--audio", type=Path, help="Approved narration audio (wav/mp3/m4a)")
+    parser.add_argument("--logo", type=Path, help="Original NICEPOST WORLD logo image; required for publishable renders")
+    parser.add_argument("--captions", type=Path, help="Reviewed SRT captions; required for publishable renders")
     parser.add_argument("--silent-draft", action="store_true", help="Explicitly allow a non-publishable silent draft")
     parser.add_argument("--output", type=Path, default=Path("renders/short-draft.mp4"))
     args = parser.parse_args()
@@ -79,6 +81,10 @@ def main() -> int:
         raise SystemExit(f"Audio file not found: {args.audio}")
     if not args.audio and not args.silent_draft:
         raise SystemExit("Approved narration audio is required. Use --silent-draft only for internal previews.")
+    if args.audio and (not args.logo or not args.logo.is_file()):
+        raise SystemExit("Original logo image is required for a narrated render.")
+    if args.audio and (not args.captions or not args.captions.is_file()):
+        raise SystemExit("Reviewed SRT captions are required for a narrated render.")
 
     scenes = data.get("scenes") or [{"text": data.get("narration", "")}]
     scenes = [s for s in scenes if isinstance(s, dict) and str(s.get("text", "")).strip()]
@@ -98,8 +104,12 @@ def main() -> int:
         concat.write_text("".join(f"file '{p.as_posix()}'\nduration {duration}\n" for p in frames) + f"file '{frames[-1].as_posix()}'\n", encoding="utf-8")
         cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat)]
         if args.audio:
-            cmd += ["-i", str(args.audio)]
-        cmd += ["-vf", f"fps={FPS},format=yuv420p,scale={W}:{H}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-movflags", "+faststart"]
+            cmd += ["-i", str(args.audio), "-i", str(args.logo)]
+            subtitle_path = str(args.captions.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+            cmd += ["-filter_complex", f"[0:v]fps={FPS},scale={W}:{H},subtitles='{subtitle_path}'[base];[2:v]scale=220:-1[watermark];[base][watermark]overlay=W-w-64:H-h-100,format=yuv420p[vout]", "-map", "[vout]", "-map", "1:a:0"]
+        else:
+            cmd += ["-vf", f"fps={FPS},format=yuv420p,scale={W}:{H}"]
+        cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-movflags", "+faststart"]
         if args.audio:
             cmd += ["-c:a", "aac", "-shortest"]
         else:
