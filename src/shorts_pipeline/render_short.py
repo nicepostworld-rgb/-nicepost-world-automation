@@ -1,7 +1,7 @@
-"""Render a simple vertical Short from a reviewed JSON script.
+"""Render a vertical Short draft from a reviewed JSON script.
 
-Requires FFmpeg on PATH and Pillow. An approved narration audio file is optional;
-without it the output is a silent visual draft and MUST NOT be published.
+Requires FFmpeg and Pillow. Publishable output requires an approved narration
+audio file; silent drafts require the explicit --silent-draft flag.
 """
 from __future__ import annotations
 
@@ -49,7 +49,6 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_width: int) -> list[str]
 def make_frame(title: str, text: str, index: int, total: int, out: Path) -> None:
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
-    # restrained editorial layout; all text remains within safe margins
     draw.rounded_rectangle((72, 110, W - 72, 126), radius=8, fill=ACCENT)
     draw.text((76, 170), "NICEPOST.WORLD  /  DISCOVER SOMETHING NEW", font=font(27, True), fill=ACCENT)
     title_font = font(72, True)
@@ -70,13 +69,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("--audio", type=Path, help="Approved narration audio (wav/mp3/m4a)")
+    parser.add_argument("--silent-draft", action="store_true", help="Explicitly allow a non-publishable silent draft")
     parser.add_argument("--output", type=Path, default=Path("renders/short-draft.mp4"))
     args = parser.parse_args()
     data = json.loads(args.script.read_text(encoding="utf-8"))
-    if not data.get("approved_for_production"):
+    if data.get("approved_for_production") is not True:
         raise SystemExit("Refusing to render: script is not approved_for_production.")
-    scenes = data.get("scenes") or [{"text": data.get("narration", "") }]
-    scenes = [s for s in scenes if str(s.get("text", "")).strip()]
+    if args.audio and not args.audio.is_file():
+        raise SystemExit(f"Audio file not found: {args.audio}")
+    if not args.audio and not args.silent_draft:
+        raise SystemExit("Approved narration audio is required. Use --silent-draft only for internal previews.")
+
+    scenes = data.get("scenes") or [{"text": data.get("narration", "")}]
+    scenes = [s for s in scenes if isinstance(s, dict) and str(s.get("text", "")).strip()]
     if not scenes:
         raise SystemExit("No scene text found in script.")
 
@@ -88,23 +93,22 @@ def main() -> int:
             frame = temp / f"scene-{i:03d}.png"
             make_frame(data.get("title", "Discover Something New"), str(scene["text"]), i, len(scenes), frame)
             frames.append(frame)
-        # A simple editorial motion treatment: slow zoom/pan is deferred; still scenes
-        # are joined with gentle fades by FFmpeg. This is a draft renderer, not a full
-        # stock-footage or AI-video generator.
         concat = temp / "inputs.txt"
         duration = max(3, int(data.get("target_seconds", 30) / len(frames)))
-        concat.write_text("".join(f"file '{p.as_posix()}'\nduration {duration}\n" for p in frames) + f"file '{frames[-1].as_posix()}'\n", encoding="utf-8")
-        base_cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat)]
+        concat.write_text("".join(f"file '{p.as_posix()}'\\nduration {duration}\\n" for p in frames) + f"file '{frames[-1].as_posix()}'\\n", encoding="utf-8")
+        cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat)]
         if args.audio:
-            if not args.audio.exists():
-                raise SystemExit(f"Audio file not found: {args.audio}")
-            cmd = base_cmd + ["-i", str(args.audio), "-vf", f"fps={FPS},format=yuv420p,scale={W}:{H}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(args.output)]
+            cmd += ["-i", str(args.audio)]
+        cmd += ["-vf", f"fps={FPS},format=yuv420p,scale={W}:{H}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-movflags", "+faststart"]
+        if args.audio:
+            cmd += ["-c:a", "aac", "-shortest"]
         else:
-            cmd = base_cmd + ["-vf", f"fps={FPS},format=yuv420p,scale={W}:{H}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-an", "-movflags", "+faststart", str(args.output)]
+            cmd += ["-an"]
+        cmd.append(str(args.output))
         subprocess.run(cmd, check=True)
-    print(f"Rendered {'video' if args.audio else 'silent visual draft'}: {args.output}")
+    print(f"Rendered {'narrated video draft' if args.audio else 'silent internal preview'}: {args.output}")
     if not args.audio:
-        print("NOT PUBLISHABLE: approved narration audio is missing.")
+        print("NOT PUBLISHABLE: narration audio is missing.")
     return 0
 
 
