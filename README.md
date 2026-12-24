@@ -36,7 +36,9 @@ The intended workflow is one approved master Short with platform-appropriate der
 Connected account status is not the same as a successful media upload or a confirmed post. The publishing adapter must check asset readiness, platform-specific metadata, and final post status. Never report a post as scheduled or published without the platform's confirmation.
 
 ## Current status
-This is a starter repository, not a running publishing system yet. No video-generation provider, voice provider, public media storage, or complete publishing integration is configured here. GitHub Actions can validate project files; it cannot by itself generate finished videos or publish to social platforms.
+The repository now runs a scheduled discovery-and-draft workflow: it collects candidate topics from public RSS feeds, labels them unverified, creates research briefs and blocked editorial outlines, and runs unit tests. It does **not** yet fact-check primary sources, approve scripts, produce brand-approved narration, render release-ready videos, or publish to social platforms. The daily workflow is scheduled for 09:15 WIB; a scheduled configuration is not proof that a run succeeded.
+
+The current automation is intentionally fail-closed. Unverified research drafts are not production assets, and no post is published by the GitHub Actions workflow.
 
 ## Planned pipeline
 1. Research and source verification
