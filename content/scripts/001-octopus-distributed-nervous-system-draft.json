@@ -1,0 +1,59 @@
+{
+  "title": "The Octopus Has a Distributed Nervous System",
+  "language": "English",
+  "target_seconds": 36,
+  "hook": "An octopus doesn't run its entire body from one central command center.",
+  "narration": "An octopus has a nervous system unlike ours. More than two-thirds of its neurons are spread through its arms and body, not packed into its central brain. That helps each flexible arm process sensory information and carry out complex movements. And in 2025, University of Chicago researchers described how the nerve networks inside those arms are arranged in repeating segments, helping control hundreds of suckers with remarkable precision. So no, an octopus doesn't have eight completely separate brains. It has something arguably stranger: a highly distributed nervous system.",
+  "claims": [
+    {
+      "text": "More than two-thirds of an octopus's neurons are located in its arms and body.",
+      "verified": true,
+      "verification_note": "OIST reports over two thirds of octopus neurons are located within the arms and body.",
+      "source_url": "https://www.oist.jp/news-center/news/2020/10/29/do-octopuses-arms-have-mind-their-own"
+    },
+    {
+      "text": "Octopus arm nerve circuitry is segmented and supports precise arm movement.",
+      "verified": true,
+      "verification_note": "University of Chicago research news dated January 23, 2025 describes segmented circuitry controlling arm movement and suckers.",
+      "source_url": "https://news.uchicago.edu/story/uchicago-scientists-reveal-nervous-system-secrets-give-octopus-arms-their-incredible"
+    },
+    {
+      "text": "Octopus arms are not eight completely separate brains.",
+      "verified": true,
+      "verification_note": "Editorial nuance: OIST describes distributed processing while also reporting learning associations between arm and central brain; avoid the misleading eight-independent-brains shorthand.",
+      "source_url": "https://www.oist.jp/news-center/news/2020/10/29/do-octopuses-arms-have-mind-their-own"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Do octopuses' arms have a mind of their own?",
+      "url": "https://www.oist.jp/news-center/news/2020/10/29/do-octopuses-arms-have-mind-their-own",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "title": "UChicago scientists reveal nervous system secrets that give octopus arms their incredible dexterity",
+      "url": "https://news.uchicago.edu/story/uchicago-scientists-reveal-nervous-system-secrets-give-octopus-arms-their-incredible",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "title": "Octopus arms have segmented nervous systems to power extraordinary movements",
+      "url": "https://cns.uchicago.edu/news-events/octopus-arms-have-segmented-nervous-systems-power-extraordinary-movements",
+      "accessed_date": "2026-12-24"
+    }
+  ],
+  "visual_notes": [
+    "Opening: dramatic close-up of an octopus eye and arms.",
+    "Graphic: central brain contrasted with distributed arm nerve cords; label carefully, no eight-mini-brains claim.",
+    "Macro: suckers exploring a surface.",
+    "Closing: octopus moving across the seafloor; end card with NICEPOST WORLD branding once the standalone original logo is available."
+  ],
+  "caption": "An octopus distributes much of its nervous system through its arms. New research helps explain how those remarkable limbs move with precision.",
+  "hashtags": [
+    "#Octopus",
+    "#Science",
+    "#OceanLife",
+    "#AnimalFacts",
+    "#Shorts"
+  ],
+  "approved_for_production": false
+}
