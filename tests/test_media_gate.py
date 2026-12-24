@@ -27,7 +27,7 @@ class MediaGateTests(unittest.TestCase):
             logo = root / "logo.webp"
             for path in (video, audio, srt, logo):
                 path.write_bytes(b"asset")
-            srt.write_text("1\\n00:00:00,000 --> 00:00:02,000\\nHello\\n", encoding="utf-8")
+            srt.write_text("1\n00:00:00,000 --> 00:00:02,000\nHello\n", encoding="utf-8")
             metadata = {
                 "streams": [
                     {"codec_type": "video", "width": 1080, "height": 1920, "duration": "30"}
@@ -45,7 +45,7 @@ class MediaGateTests(unittest.TestCase):
             video, audio, srt, logo = [root / name for name in ("v.mp4", "a.wav", "s.srt", "l.webp")]
             for path in (video, audio, srt, logo):
                 path.write_bytes(b"asset")
-            srt.write_text("1\\n00:00:00,000 --> 00:00:30,000\\nHello\\n", encoding="utf-8")
+            srt.write_text("1\n00:00:00,000 --> 00:00:30,000\nHello\n", encoding="utf-8")
             metadata = {
                 "streams": [
                     {"codec_type": "video", "width": 1080, "height": 1920, "duration": "30"},
