@@ -16,7 +16,7 @@
 
 ## Not completed
 - Automated live topic research and source verification (a first sourced research brief and English Short draft exist; research automation itself is not implemented).
-- No-cost voice synthesis with acceptable natural documentary quality.
+- Free local eSpeak NG draft voiceover module and unit tests added. It has not yet been executed in a runner; its voice is robotic and is not approved as the final brand narration.
 - Verification that generated voice matches the user's reference sample.
 - Transfer of the original WEBP logo into the repository and verification in a rendered sample.
 - Subtitle burn-in and synchronization against actual spoken audio.
@@ -35,6 +35,11 @@
 - If a required free capability cannot be verified, stop that stage, record the blocker, and do not silently fall back to a paid service.
 - Keep publishing disabled until a complete asset passes factual, editorial, audio, caption, logo, technical, and platform-specific checks.
 - Never claim a post was scheduled or published without confirmation from the destination platform.
+
+## Free voiceover implementation
+- Added `src/shorts_pipeline/free_voiceover.py`, a local eSpeak NG wrapper with configurable English voice, speed, pitch, and amplitude.
+- Added unit tests in `tests/test_free_voiceover.py` and usage notes in `docs/FREE_VOICEOVER.md`.
+- This is a free, local, robotic TTS fallback. It does not clone the user's reference voice and has not yet been run or quality-approved. No paid generation or limited HeyGen quota was used.
 
 ## Latest content work
 - Added `content/ideas/001-octopus-distributed-nervous-system.md`, a research brief grounded in OIST and University of Chicago sources.
