@@ -31,6 +31,12 @@ jobs:
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
 
+      - name: Discover candidate topics from free public RSS feeds
+        run: python -m src.shorts_pipeline.research_rss --output research/daily-topic-queue.json
+
+      - name: Create structured research briefs (unverified)
+        run: python -m src.shorts_pipeline.research_briefs research/daily-topic-queue.json --output-dir research/briefs --limit 15
+
       - name: Validate every script and build approved voice drafts
         shell: bash
         run: |
@@ -64,6 +70,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nicepost-daily-pipeline
-          path: renders/daily/
+          path: |
+            renders/daily/
+            research/daily-topic-queue.json
+            research/briefs/
           if-no-files-found: warn
           retention-days: 7
