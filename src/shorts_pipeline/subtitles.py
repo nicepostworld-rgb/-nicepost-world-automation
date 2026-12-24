@@ -20,7 +20,7 @@ def timestamp(seconds: float) -> str:
 
 
 def build_srt(narration: str, duration: float, words_per_caption: int = 5) -> str:
-    words = re.findall(r"\\S+", narration.strip())
+    words = re.findall(r"\S+", narration.strip())
     if not words:
         raise ValueError("Narration is empty.")
     if duration <= 0 or words_per_caption < 1:
@@ -34,7 +34,7 @@ def build_srt(narration: str, duration: float, words_per_caption: int = 5) -> st
         elapsed_words += len(group)
         end = duration * elapsed_words / total_words
         output.extend([str(index), f"{timestamp(start)} --> {timestamp(end)}", " ".join(group), ""])
-    return "\\n".join(output).rstrip() + "\\n"
+    return "\n".join(output).rstrip() + "\n"
 
 
 def main() -> int:
