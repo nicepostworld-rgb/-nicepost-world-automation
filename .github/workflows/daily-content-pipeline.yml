@@ -37,6 +37,9 @@ jobs:
       - name: Create structured research briefs (unverified)
         run: python -m src.shorts_pipeline.research_briefs research/daily-topic-queue.json --output-dir research/briefs --limit 15
 
+      - name: Turn research briefs into blocked editorial drafts
+        run: python -m src.shorts_pipeline.draft_scripts research/briefs --output-dir content/drafts --limit 15
+
       - name: Validate every script and build approved voice drafts
         shell: bash
         run: |
@@ -74,5 +77,6 @@ jobs:
             renders/daily/
             research/daily-topic-queue.json
             research/briefs/
+            content/drafts/
           if-no-files-found: warn
           retention-days: 7
