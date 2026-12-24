@@ -10,7 +10,7 @@ class QualityGateTests(unittest.TestCase):
             "language": "English",
             "target_seconds": 30,
             "narration": "This is a clear sample narration with enough words to check the basic script validation behavior and make sure our short form content has a sensible starting point for review.",
-            "claims": [{"text": "A supported claim", "verified": True}],
+            "claims": [{"text": "A supported claim", "verified": True, "source_url": "https://example.org/report"}],
             "sources": [{"title": "Trusted source", "url": "https://example.org/report"}],
             "approved_for_production": True,
         }
