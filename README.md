@@ -2,7 +2,11 @@
 
 **Brand promise:** Discover Something New Every Day.
 
-This repository is the working foundation for the NICEPOST WORLD short-form video pipeline. The initial scope is **YouTube Shorts, Instagram Reels, and TikTok**, with the same approved video and caption published across connected platforms.
+This repository is the working foundation for the NICEPOST WORLD short-form content pipeline. The target distribution footprint is six connected channels:
+- YouTube Shorts, Instagram Reels, and TikTok via Metricool.
+- Facebook Page/Reels, Threads, and X via Buffer.
+
+The intended workflow is one approved master Short with platform-appropriate derivatives. The same vertical video is intended for YouTube Shorts, Instagram Reels, TikTok, and Facebook Reels. X and Threads receive a suitable post derived from the same episode (video where supported, otherwise a concise text/thread adaptation). Actual publishing support and media requirements must be verified per connected channel before scheduling.
 
 ## Content pillars
 1. Data & interesting facts
@@ -19,8 +23,20 @@ This repository is the working foundation for the NICEPOST WORLD short-form vide
 - Use the supplied NICEPOST WORLD logo asset unchanged as a watermark when it is made available to the production runner.
 - Do not publish the earlier pilot video. It was rejected and is not approved for publication.
 
+## Publishing routes
+| Platform | Connected publisher | Intended format |
+|---|---|---|
+| YouTube | Metricool | YouTube Short |
+| Instagram | Metricool | Reel |
+| TikTok | Metricool | Short video |
+| Facebook Page | Buffer | Reel/video post |
+| Threads | Buffer | Video post when accepted; otherwise text/thread derivative |
+| X | Buffer | Video post when accepted; otherwise text/thread derivative |
+
+Connected account status is not the same as a successful media upload or a confirmed post. The publishing adapter must check asset readiness, platform-specific metadata, and final post status. Never report a post as scheduled or published without the platform's confirmation.
+
 ## Current status
-This is a starter repository, not a running publishing system yet. No video-generation provider, voice provider, public media storage, or publishing credentials are configured here. GitHub Actions can validate project files; it cannot by itself generate finished videos or publish to social platforms.
+This is a starter repository, not a running publishing system yet. No video-generation provider, voice provider, public media storage, or complete publishing integration is configured here. GitHub Actions can validate project files; it cannot by itself generate finished videos or publish to social platforms.
 
 ## Planned pipeline
 1. Research and source verification
@@ -28,7 +44,7 @@ This is a starter repository, not a running publishing system yet. No video-gene
 3. Voiceover generation using the approved voice direction
 4. Vertical video assembly, captions, and unchanged logo watermark
 5. Automated quality checks
-6. Synchronized publishing to connected platforms
+6. Synchronized publishing across all six channels using Metricool and Buffer
 7. Performance reporting and timing optimization
 
 ## Safety and publishing rules
