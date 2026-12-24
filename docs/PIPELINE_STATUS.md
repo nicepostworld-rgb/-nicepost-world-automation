@@ -12,36 +12,46 @@
 - Unified release gate combining script and media checks.
 - GitHub Actions workflow for unit tests and Python syntax checks.
 - Configuration tests covering the six-channel publishing map.
+- Original NICEPOST.WORLD logo supplied by the user as a WEBP image in this conversation. The exact asset is the approved brand identity; it must not be redrawn, cropped, recolored, or substituted.
 
 ## Not completed
-- Automated live topic research and source verification (first sourced research brief and English Short draft added; research automation itself is not yet implemented).
-- Voice synthesis in the approved deep, warm male documentary style; Descript project discovery found no existing NICEPOST WORLD project, and no generation has been started.
+- Automated live topic research and source verification (a first sourced research brief and English Short draft exist; research automation itself is not implemented).
+- No-cost voice synthesis with acceptable natural documentary quality.
 - Verification that generated voice matches the user's reference sample.
-- Original logo compositing into the video. The user has now supplied the standalone original NICEPOST.WORLD logo as a WEBP image in this conversation. It has not yet been converted/committed into the repository or tested in a render; the gate still checks file presence, not authenticity or visibility.
+- Transfer of the original WEBP logo into the repository and verification in a rendered sample.
 - Subtitle burn-in and synchronization against actual spoken audio.
-- Full visual storytelling, motion graphics, or licensed footage.
+- Full visual storytelling, motion graphics, or verified licensed/free footage.
 - Reliable public media hosting or linked cloud storage.
 - Working end-to-end media upload and publishing confirmation on all six channels.
 - Automated platform-specific post creation and synchronized scheduling.
 - Analytics ingestion, reporting, and optimization.
-- Always-on external runner.
+- Always-on external runner and end-to-end operational monitoring.
 
-## Latest content work\n- Added `content/ideas/001-octopus-distributed-nervous-system.md`, a research brief grounded in OIST and University of Chicago sources.\n- Added `content/scripts/001-octopus-distributed-nervous-system-draft.json`, a fact-checked English narration draft. It remains `approved_for_production: false`; no production or publishing action is authorized by this draft.\n\n## Release policy
-A passing technical release gate means only that required files and deterministic
-technical conditions are present. It returns READY_FOR_HUMAN_FINAL_REVIEW; it
-does not authorize unattended publication or prove factual, editorial, voice,
-logo, or synchronization quality.
+## Free-only operating policy
+- Use only tools, services, and usage allowances that are verifiably free.
+- Do not start paid subscriptions, paid APIs, paid generation, or consume limited paid-service quotas without the user's explicit approval.
+- Prefer open-source local tools and free GitHub Actions capacity available to this public repository.
+- Do not assume a connected account's free tier includes API access, media hosting, generation credits, or automated publishing.
+- If a required free capability cannot be verified, stop that stage, record the blocker, and do not silently fall back to a paid service.
+- Keep publishing disabled until a complete asset passes factual, editorial, audio, caption, logo, technical, and platform-specific checks.
+- Never claim a post was scheduled or published without confirmation from the destination platform.
 
-No rejected pilot, silent preview, placeholder, or unverified script may be
-published. Never claim a post was scheduled or published without a platform
-confirmation.
+## Latest content work
+- Added `content/ideas/001-octopus-distributed-nervous-system.md`, a research brief grounded in OIST and University of Chicago sources.
+- Added `content/scripts/001-octopus-distributed-nervous-system-draft.json`, a fact-checked English narration draft. It remains `approved_for_production: false`; no production or publishing action is authorized by this draft.
+
+## Release policy
+A passing technical release gate means only that required files and deterministic technical conditions are present. It returns READY_FOR_HUMAN_FINAL_REVIEW; it does not authorize unattended publication or prove factual, editorial, voice, logo, or synchronization quality.
+
+No rejected pilot, silent preview, placeholder, or unverified script may be published.
 
 ## Operational prerequisites
-1. Transfer the newly supplied original WEBP logo unchanged into `assets/nicepost-world-logo.webp` and verify it in a rendered sample.
-2. Establish a no-cost voice generation route that supports the approved voice direction, or request explicit approval before any paid service.
+1. Transfer the exact user-supplied original WEBP logo unchanged into `assets/nicepost-world-logo.webp` and verify it in a rendered sample.
+2. Establish a genuinely free voice generation route with acceptable quality, or leave voice generation blocked.
 3. Render and review one complete non-published sample, including voice, captions, and logo.
-4. Establish supported media hosting and verify the upload path.
-5. Verify video upload and post requirements for each of the six connected channels.
-6. Only then enable synchronized scheduling and analytics.
+4. Establish supported free media hosting and verify the upload path.
+5. Verify video upload and post requirements for each of the six connected channels using free access only.
+6. Confirm free automation/API access for each publishing destination.
+7. Only then enable synchronized scheduling and analytics.
 
 See [RELEASE_GATE.md](RELEASE_GATE.md) for the command and detailed requirements.
