@@ -100,7 +100,7 @@ def validate_media(
                 errors.append("Subtitle file does not look like a numbered SRT.")
             else:
                 import re
-                times = re.findall(r"(\\d{2}):(\\d{2}):(\\d{2}),(\\d{3})\\s+-->\\s+(\\d{2}):(\\d{2}):(\\d{2}),(\\d{3})", srt)
+                times = re.findall(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})\s+-->\s+(\d{2}):(\d{2}):(\d{2}),(\d{3})", srt)
                 if not times:
                     errors.append("Subtitle file has no parseable SRT time ranges.")
                 elif video_duration:
