@@ -1,6 +1,11 @@
 name: Free voiceover draft
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/scripts/*.json"
+      - ".github/workflows/free-voiceover-preview.yml"
   workflow_dispatch:
     inputs:
       script_path:
@@ -32,9 +37,9 @@ jobs:
           python-version: "3.12"
       - name: Generate WAV draft
         run: |
-          python -m src.shorts_pipeline.free_voiceover "${{ inputs.script_path }}" \
+          python -m src.shorts_pipeline.free_voiceover "${{ inputs.script_path || 'content/scripts/001-octopus-distributed-nervous-system-draft.json' }}" \
             --output renders/voiceover-draft.wav \
-            --speed "${{ inputs.speed }}"
+            --speed "${{ inputs.speed || '145' }}"
       - name: Upload draft for listening
         uses: actions/upload-artifact@v4
         with:
