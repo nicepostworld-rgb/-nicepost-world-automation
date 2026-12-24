@@ -35,6 +35,21 @@ class QualityGateTests(unittest.TestCase):
         script["approved_for_production"] = False
         self.assertFalse(validate_script(script).passed)
 
+    def test_invalid_source_url_fails(self):
+        script = self.valid_script()
+        script["sources"] = [{"title": "Bad source", "url": "javascript:alert(1)"}]
+        self.assertFalse(validate_script(script).passed)
+
+    def test_boolean_duration_is_rejected(self):
+        script = self.valid_script()
+        script["target_seconds"] = True
+        self.assertFalse(validate_script(script).passed)
+
+    def test_non_object_script_is_rejected(self):
+        result = validate_script([])
+        self.assertFalse(result.passed)
+        self.assertIn("Script must be a JSON object.", result.errors)
+
 
 if __name__ == "__main__":
     unittest.main()
