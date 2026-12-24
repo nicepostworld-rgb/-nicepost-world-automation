@@ -63,8 +63,8 @@ def validate_script(script: dict[str, Any]) -> CheckResult:
             else:
                 if claim.get("verified") is not True:
                     errors.append(f"Claim {index} is not marked verified.")
-                if claim.get("source_url") and not _is_http_url(claim["source_url"]):
-                    errors.append(f"Claim {index} source_url must be a valid http(s) URL.")
+                if not _is_http_url(claim.get("source_url")):
+                    errors.append(f"Claim {index} must include its own valid source_url (http/https).")
 
     if not isinstance(sources, list) or not sources:
         errors.append("Add at least one source URL for editorial review.")
