@@ -22,9 +22,37 @@ class ProjectConfigTests(unittest.TestCase):
     def test_shorts_only_scope(self):
         self.assertEqual(self.config["scope"]["priority"], "shorts_only")
         self.assertEqual(
-            self.config["scope"]["platforms"],
-            ["youtube_shorts", "instagram_reels", "tiktok"],
+            set(self.config["scope"]["platforms"]),
+            {
+                "youtube_shorts",
+                "instagram_reels",
+                "tiktok",
+                "facebook_reels",
+                "threads",
+                "x",
+            },
         )
+
+    def test_publisher_routes_cover_all_platforms(self):
+        routes = self.config["publishing"]["routes"]
+        self.assertEqual(
+            set(routes["metricool"]),
+            {"youtube_shorts", "instagram_reels", "tiktok"},
+        )
+        self.assertEqual(set(routes["buffer"]), {"facebook_reels", "threads", "x"})
+        self.assertEqual(
+            set(routes["metricool"]) | set(routes["buffer"]),
+            set(self.config["scope"]["platforms"]),
+        )
+
+    def test_crosspost_policy_separates_video_and_text_derivatives(self):
+        policy = self.config["publishing"]["crosspost_policy"]
+        self.assertIn("facebook_reels", policy["vertical_video"])
+        self.assertIn("threads", policy["derived_text_or_thread"])
+        self.assertIn("x", policy["derived_text_or_thread"])
+
+    def test_platform_confirmation_required(self):
+        self.assertTrue(self.config["publishing"]["require_platform_confirmation"])
 
     def test_paid_services_require_approval(self):
         self.assertTrue(
