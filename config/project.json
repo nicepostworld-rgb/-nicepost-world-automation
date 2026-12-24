@@ -6,7 +6,7 @@
   "scope": {
     "priority": "shorts_only",
     "formats": ["vertical_short_video"],
-    "platforms": ["youtube_shorts", "instagram_reels", "tiktok"],
+    "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels", "threads", "x"],
     "publish_same_asset_simultaneously": true,
     "target_posts_per_day": 3
   },
@@ -34,7 +34,16 @@
   "publishing": {
     "require_quality_checks": true,
     "manual_approval_after_quality_checks": false,
-    "publish_rejected_pilot": false
+    "publish_rejected_pilot": false,
+    "routes": {
+      "metricool": ["youtube_shorts", "instagram_reels", "tiktok"],
+      "buffer": ["facebook_reels", "threads", "x"]
+    },
+    "crosspost_policy": {
+      "vertical_video": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "derived_text_or_thread": ["threads", "x"]
+    },
+    "require_platform_confirmation": true
   },
   "cost_policy": {
     "paid_services_require_explicit_approval": true
