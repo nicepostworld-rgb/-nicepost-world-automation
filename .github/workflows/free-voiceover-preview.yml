@@ -1,0 +1,44 @@
+name: Free voiceover draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: JSON script path (draft voice only; never publishes)
+        required: true
+        default: content/scripts/001-octopus-distributed-nervous-system-draft.json
+      speed:
+        description: eSpeak NG speed in words per minute
+        required: true
+        default: "145"
+
+permissions:
+  contents: read
+
+jobs:
+  voiceover-draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install free local TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate WAV draft
+        run: |
+          python -m src.shorts_pipeline.free_voiceover "${{ inputs.script_path }}" \
+            --output renders/voiceover-draft.wav \
+            --speed "${{ inputs.speed }}"
+      - name: Upload draft for listening
+        uses: actions/upload-artifact@v4
+        with:
+          name: nicepost-free-voiceover-draft
+          path: renders/voiceover-draft.wav
+          if-no-files-found: error
+          retention-days: 7
