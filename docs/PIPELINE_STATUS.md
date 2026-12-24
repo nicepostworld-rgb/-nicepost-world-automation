@@ -8,14 +8,16 @@
 - Script JSON command-line validator.
 - SRT subtitle draft generator with estimated timing.
 - Basic 1080x1920 FFmpeg/Pillow video draft renderer.
-- Technical media gate checking video dimensions, duration, embedded audio, SRT structure, and required logo-file presence.
+- Technical media gate checking video dimensions, duration, embedded audio, SRT structure, required logo-file presence, and audio/video duration alignment.
 - Unified release gate combining script and media checks.
 - GitHub Actions workflow for unit tests and Python syntax checks.
 - Configuration tests covering the six-channel publishing map.
 - Original NICEPOST.WORLD logo supplied by the user as a WEBP image in this conversation. The exact asset is the approved brand identity; it must not be redrawn, cropped, recolored, or substituted.
 
 ## Not completed
-- Automated live topic research and source verification (a first sourced research brief and English Short draft exist; research automation itself is not implemented).
+- Automated live topic discovery from five public RSS feeds; feed results are explicitly unverified.
+- Structured research briefs and editorial script-outline drafts generated from RSS candidates; they remain blocked from production and contain no auto-verified claims.
+- Automated primary-source fact verification and finished AI-assisted narration writing are not implemented.
 - Free local eSpeak NG draft voiceover module and unit tests added. It has not yet been executed in a runner; its voice is robotic and is not approved as the final brand narration.
 - Verification that generated voice matches the user's reference sample.
 - Transfer of the original WEBP logo into the repository and verification in a rendered sample.
