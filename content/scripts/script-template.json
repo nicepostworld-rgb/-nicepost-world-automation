@@ -8,7 +8,8 @@
     {
       "text": "A specific factual statement that appears in the narration.",
       "verified": false,
-      "verification_note": "Record what the cited source directly supports."
+      "verification_note": "Record what the cited source directly supports.",
+      "source_url": "https://example.org/source"
     }
   ],
   "sources": [
@@ -18,8 +19,12 @@
       "accessed_date": "YYYY-MM-DD"
     }
   ],
-  "visual_notes": ["Describe the visual needed for the opening."],
+  "visual_notes": [
+    "Describe the visual needed for the opening."
+  ],
   "caption": "Short English caption with relevant context.",
-  "hashtags": ["#shorts"],
+  "hashtags": [
+    "#shorts"
+  ],
   "approved_for_production": false
 }
