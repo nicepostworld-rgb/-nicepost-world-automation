@@ -48,9 +48,9 @@ def collect() -> list[dict[str, str]]:
                         "summary": summary[:700],
                         "status": "UNVERIFIED_CANDIDATE",
                     })
-            # Atom feeds
+            # Atom feeds: decide per-feed, not based on items collected from prior feeds.
             ns = {"a": "http://www.w3.org/2005/Atom"}
-            if not items or not root.findall(".//item"):
+            if not root.findall(".//item"):
                 for entry in root.findall(".//a:entry", ns)[:12]:
                     title = clean(entry.findtext("a:title", "", ns))
                     summary = clean(entry.findtext("a:summary", "", ns))
