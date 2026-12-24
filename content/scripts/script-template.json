@@ -1,0 +1,25 @@
+{
+  "title": "A clear, curiosity-driven title",
+  "language": "English",
+  "target_seconds": 30,
+  "hook": "A concise opening that earns attention without exaggeration.",
+  "narration": "Write the complete English narration here. Keep it clear, conversational, and suitable for documentary-style delivery.",
+  "claims": [
+    {
+      "text": "A specific factual statement that appears in the narration.",
+      "verified": false,
+      "verification_note": "Record what the cited source directly supports."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Primary or authoritative source title",
+      "url": "https://example.org/source",
+      "accessed_date": "YYYY-MM-DD"
+    }
+  ],
+  "visual_notes": ["Describe the visual needed for the opening."],
+  "caption": "Short English caption with relevant context.",
+  "hashtags": ["#shorts"],
+  "approved_for_production": false
+}
