@@ -56,7 +56,7 @@ def main() -> int:
         brief = make_brief(item)
         name = slug(brief["title"]) + ".json"
         (args.output_dir / name).write_text(
-            json.dumps(brief, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(brief, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         count += 1
         if count >= args.limit:
