@@ -20,6 +20,14 @@ Use `content/scripts/script-template.json` as a starting point. Add a `scenes` a
 
 Only scripts with `approved_for_production: true` can render. Factual claims must be marked verified and source URLs supplied; the automated checks validate metadata, not truth.
 
+## Generate subtitle draft
+
+```bash
+python -m src.shorts_pipeline.subtitles content/scripts/approved-script.json --duration 27.4 --output renders/captions.srt
+```
+
+The timing is estimated from word count and duration. It must be checked against the final voice track.
+
 ## Render
 
 ```bash
