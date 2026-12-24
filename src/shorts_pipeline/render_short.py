@@ -93,7 +93,7 @@ def main() -> int:
         # stock-footage or AI-video generator.
         concat = temp / "inputs.txt"
         duration = max(3, int(data.get("target_seconds", 30) / len(frames)))
-        concat.write_text("".join(f"file '{p.as_posix()}'\\nduration {duration}\\n" for p in frames) + f"file '{frames[-1].as_posix()}'\\n", encoding="utf-8")
+        concat.write_text("".join(f"file '{p.as_posix()}'\nduration {duration}\n" for p in frames) + f"file '{frames[-1].as_posix()}'\n", encoding="utf-8")
         base_cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat)]
         if args.audio:
             if not args.audio.exists():
