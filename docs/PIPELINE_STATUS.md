@@ -1,24 +1,43 @@
 # Pipeline readiness
 
-## Implemented in this repository
-- Project configuration for NICEPOST WORLD.
-- A deterministic JSON script quality gate.
-- A command-line validator.
-- GitHub Actions validation on pushes and pull requests.
+## Implemented
+- NICEPOST WORLD project configuration and Shorts-only scope.
+- Deterministic script quality gate with URL and input validation.
+- Script JSON command-line validator.
+- SRT subtitle draft generator with estimated timing.
+- Basic 1080x1920 FFmpeg/Pillow video draft renderer.
+- Technical media gate checking video dimensions, duration, embedded audio, SRT structure, and required logo-file presence.
+- Unified release gate combining script and media checks.
+- GitHub Actions workflow for unit tests and Python syntax checks.
 
-## Not yet implemented
-- Live topic research and source verification.
-- Voice generation using the approved voice reference/direction.
-- Video rendering, subtitles, and logo watermark compositing.
-- Media hosting and synchronized platform publishing.
-- Analytics ingestion and reporting.
+## Not completed
+- Automated live topic research and source verification.
+- Voice synthesis in the approved deep, warm male documentary style.
+- Verification that generated voice matches the user's reference sample.
+- Original logo compositing into the video. The gate checks that a logo file exists, not that it is authentic or visible in the render.
+- Subtitle burn-in and synchronization against actual spoken audio.
+- Full visual storytelling, motion graphics, or licensed footage.
+- Reliable public media hosting or linked cloud storage.
+- Synchronized Metricool scheduling and confirmed publishing.
+- Analytics ingestion, reporting, and optimization.
+- Always-on external runner.
 
-## Why publishing is not enabled yet
-Publishing a video requires a finished media file, a reliable hosting or upload path, and authorized platform publishing access. The repository currently has none of those configured. Do not create fake success states or publish placeholders.
+## Release policy
+A passing technical release gate means only that required files and deterministic
+technical conditions are present. It returns READY_FOR_HUMAN_FINAL_REVIEW; it
+does not authorize unattended publication or prove factual, editorial, voice,
+logo, or synchronization quality.
 
-## Next integration order
-1. Confirm the original logo asset is available to the runner.
-2. Select a no-cost-per-use production route or obtain explicit approval before any paid provider is used.
-3. Implement and test voice and video generation on a single non-published sample.
-4. Add platform publishing only after media QA and account permissions are tested.
-5. Enable scheduled runs only after end-to-end success is demonstrated.
+No rejected pilot, silent preview, placeholder, or unverified script may be
+published. Never claim a post was scheduled or published without a platform
+confirmation.
+
+## Operational prerequisites
+1. Add the original logo asset unchanged to `assets/nicepost-world-logo.webp`.
+2. Establish a no-cost voice generation route that supports the approved voice direction, or request explicit approval before any paid service.
+3. Render and review one complete non-published sample, including voice, captions, and logo.
+4. Establish supported media hosting and verify the upload path.
+5. Verify each platform's publishing permissions and required metadata in Metricool.
+6. Only then enable synchronized scheduling and analytics.
+
+See [RELEASE_GATE.md](RELEASE_GATE.md) for the command and detailed requirements.
