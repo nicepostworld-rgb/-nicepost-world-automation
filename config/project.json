@@ -1,0 +1,42 @@
+{
+  "brand": {
+    "name": "nicepost.WORLD",
+    "promise": "Discover Something New Every Day"
+  },
+  "scope": {
+    "priority": "shorts_only",
+    "formats": ["vertical_short_video"],
+    "platforms": ["youtube_shorts", "instagram_reels", "tiktok"],
+    "publish_same_asset_simultaneously": true,
+    "target_posts_per_day": 3
+  },
+  "audience": {
+    "countries": ["US", "UK", "CA", "AU", "NZ"],
+    "content_language": "English"
+  },
+  "content_pillars": [
+    "Data & interesting facts",
+    "Technology & AI",
+    "Science & knowledge",
+    "World & global trends"
+  ],
+  "voice_direction": {
+    "voice": "deep, warm, resonant male",
+    "delivery": "calm, natural, authoritative documentary narration",
+    "speed_multiplier": 0.95,
+    "voice_sample_is_style_reference_only": true
+  },
+  "visuals": {
+    "aspect_ratio": "9:16",
+    "logo_policy": "Use the original user-provided logo unchanged as a watermark",
+    "logo_asset_path": "assets/nicepost-world-logo.webp"
+  },
+  "publishing": {
+    "require_quality_checks": true,
+    "manual_approval_after_quality_checks": false,
+    "publish_rejected_pilot": false
+  },
+  "cost_policy": {
+    "paid_services_require_explicit_approval": true
+  }
+}
