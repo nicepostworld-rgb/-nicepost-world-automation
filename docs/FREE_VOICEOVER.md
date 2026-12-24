@@ -38,3 +38,14 @@ against that actual audio. The current subtitle generator estimates timing from
 word count and is not a substitute for synchronization. Use the existing
 renderer only after the script is approved, the original logo file is present,
 and captions have been reviewed. The release gate must remain fail-closed.
+
+
+## Run it on the free public-repository runner
+
+1. Open the repository's **Actions** tab.
+2. Select **Free voiceover draft**.
+3. Choose **Run workflow** on the `main` branch.
+4. Keep the default script path and speed for the first test.
+5. When it finishes, download the `nicepost-free-voiceover-draft` artifact and listen to the WAV.
+
+This workflow is manual by design: it creates only a seven-day test artifact, does not publish, does not use API keys, and does not consume HeyGen or paid-generation credits. The run itself has not yet been triggered or verified from this assistant session.
