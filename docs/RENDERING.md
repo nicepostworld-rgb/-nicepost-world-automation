@@ -1,11 +1,11 @@
 # Rendering a NICEPOST WORLD Short
 
-The renderer creates a 1080×1920 H.264 MP4 from an approved JSON script using Pillow and FFmpeg. It is deliberately simple: typography-led scenes, not AI footage or a full bar-chart race.
+The renderer creates a 1080x1920 H.264 MP4 from an approved JSON script using Pillow and FFmpeg. It creates typography-led scenes; it is not AI footage or a full motion-graphics/bar-chart race.
 
 ## Requirements
 - Python 3.10+
-- FFmpeg available on PATH
-- Install dependencies with `pip install -r requirements.txt`
+- FFmpeg available on PATH, built with the subtitles/libass filter
+- Pillow: `pip install -r requirements.txt`
 
 ## Script structure
 Use `content/scripts/script-template.json` as a starting point. Add a `scenes` array, for example:
@@ -18,21 +18,26 @@ Use `content/scripts/script-template.json` as a starting point. Add a `scenes` a
 ]
 ```
 
-Only scripts with `approved_for_production: true` can render. Factual claims must be marked verified and source URLs supplied; the automated checks validate metadata, not truth.
+Only scripts with `approved_for_production: true` can render. Factual claims must be verified and source URLs supplied; automated checks validate metadata, not truth.
 
-## Generate subtitle draft
+## Create a subtitle draft
 
 ```bash
 python -m src.shorts_pipeline.subtitles content/scripts/approved-script.json --duration 27.4 --output renders/captions.srt
 ```
 
-The timing is estimated from word count and duration. It must be checked against the final voice track.
+Timing is estimated from word count. Review and synchronize the SRT against the final narration before rendering.
 
-## Render
+## Render a narrated video with watermark and burned-in captions
 
 ```bash
-python -m pip install -r requirements.txt
-python -m src.shorts_pipeline.render_short content/scripts/approved-script.json --audio path/to/approved-narration.wav --output renders/short.mp4
+python -m src.shorts_pipeline.render_short content/scripts/approved-script.json \
+  --audio path/to/approved-narration.wav \
+  --captions renders/captions.srt \
+  --logo assets/nicepost-world-logo.webp \
+  --output renders/short.mp4
 ```
 
-Without `--audio`, the result is a silent visual draft and must not be published. This renderer does not synthesize speech, clone a voice, fetch stock footage, or upload/publish media. The original logo asset has not yet been added to this repository, so watermark compositing is not enabled.
+The original logo image is composited as a watermark; its artwork is not recreated. The renderer refuses a narrated render if the audio, logo, or reviewed SRT is missing. Use the exact original user-provided logo asset at the configured path.
+
+For internal visual previews only, `--silent-draft` permits rendering without audio. Such output is explicitly not publishable. The renderer does not synthesize speech, clone a voice, fetch stock footage, or upload/publish media.
