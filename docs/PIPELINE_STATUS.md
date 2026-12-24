@@ -14,10 +14,10 @@
 - Configuration tests covering the six-channel publishing map.
 
 ## Not completed
-- Automated live topic research and source verification.
-- Voice synthesis in the approved deep, warm male documentary style.
+- Automated live topic research and source verification (first sourced research brief and English Short draft added; research automation itself is not yet implemented).
+- Voice synthesis in the approved deep, warm male documentary style; Descript project discovery found no existing NICEPOST WORLD project, and no generation has been started.
 - Verification that generated voice matches the user's reference sample.
-- Original logo compositing into the video. The gate checks that a logo file exists, not that it is authentic or visible in the render.
+- Original logo compositing into the video. The gate checks that a logo file exists, not that it is authentic or visible in the render. The available 'official logo' PNG is an infographic containing the logo, not a standalone logo asset.
 - Subtitle burn-in and synchronization against actual spoken audio.
 - Full visual storytelling, motion graphics, or licensed footage.
 - Reliable public media hosting or linked cloud storage.
@@ -26,7 +26,7 @@
 - Analytics ingestion, reporting, and optimization.
 - Always-on external runner.
 
-## Release policy
+## Latest content work\n- Added `content/ideas/001-octopus-distributed-nervous-system.md`, a research brief grounded in OIST and University of Chicago sources.\n- Added `content/scripts/001-octopus-distributed-nervous-system-draft.json`, a fact-checked English narration draft. It remains `approved_for_production: false`; no production or publishing action is authorized by this draft.\n\n## Release policy
 A passing technical release gate means only that required files and deterministic
 technical conditions are present. It returns READY_FOR_HUMAN_FINAL_REVIEW; it
 does not authorize unattended publication or prove factual, editorial, voice,
